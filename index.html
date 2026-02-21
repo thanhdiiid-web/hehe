@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngủ ngoan nha Châu đáng iu ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #0f0c29, #1b1b3a, #24243e);
+  position: relative;
+  font-family: sans-serif;
+  touch-action: none;
+}
+
+/* ⭐ Stars */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2.5s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* 👈 Hint */
+.hint {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 18px;
+  opacity: 0.9;
+  transition: opacity 0.5s ease;
+  z-index: 5;
+}
+
+/* 💡 Glow */
+#glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 75vw;
+  height: 75vw;
+  max-width: 420px;
+  max-height: 420px;
+  background: radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.35) 40%, transparent 70%);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 1s ease;
+}
+
+/* 🌙 GIF */
+#gif {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: -80vw;
+  width: 65vw;           /* to hơn */
+  max-width: 320px;      /* giới hạn trên */
+  height: auto;
+  border-radius: 25px;   /* bo góc */
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* 🎵 Swing nhẹ nhàng */
+.swing {
+  animation: swing 3s ease-in-out infinite alternate;
+}
+
+@keyframes swing {
+  from { transform: translateY(-50%) rotate(-3deg); }
+  to { transform: translateY(-50%) rotate(3deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hint" id="hint">← Kéo sang trái</div>
+<div id="glow"></div>
+
+<img src="3.gif" id="gif">
+<audio id="music" src="3.mp3"></audio>
+
+<script>
+const gif = document.getElementById("gif");
+const music = document.getElementById("music");
+const hint = document.getElementById("hint");
+const glow = document.getElementById("glow");
+
+let startX = 0;
+let centered = false;
+
+/* ⭐ Tạo sao nền */
+for (let i = 0; i < 100; i++) {
+  let star = document.createElement("div");
+  star.className = "star";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.animationDuration = (Math.random() * 3 + 1.5) + "s";
+  document.body.appendChild(star);
+}
+
+/* 👆 Swipe interaction */
+document.addEventListener("touchstart", (e) => {
+  startX = e.touches[0].clientX;
+});
+
+document.addEventListener("touchmove", (e) => {
+  if (centered) return;
+
+  let moveX = e.touches[0].clientX;
+  let diff = startX - moveX;
+
+  if (diff > 0) {
+    let target = Math.max(
+      window.innerWidth / 2 - gif.offsetWidth / 2,
+      window.innerWidth - diff - gif.offsetWidth
+    );
+
+    gif.style.right = (window.innerWidth - target - gif.offsetWidth) + "px";
+
+    if (target <= window.innerWidth / 2 - gif.offsetWidth / 2 + 5) {
+      centered = true;
+      hint.style.opacity = "0";
+    }
+  }
+});
+
+/* 🎵 Click to play */
+gif.addEventListener("click", () => {
+  if (!centered) return;
+
+  gif.classList.add("swing");
+  glow.style.opacity = "1";
+  music.play();
+});
+</script>
+
+</body>
+</html>
